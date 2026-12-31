@@ -10,7 +10,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run dev -- --port 5173 --strictPort',
+    command: 'pnpm run dev --port 5173 --strictPort',
     url: baseURL,
     reuseExistingServer: true,
   },

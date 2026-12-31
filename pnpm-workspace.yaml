@@ -1,0 +1,13 @@
+allowBuilds:
+  esbuild: true
+  fsevents: true
+  workerd: true
+
+# These exact versions were already locked before the migration.
+minimumReleaseAgeExclude:
+  - '@fontsource-variable/nunito@6.0.2'
+  - framer-motion@15.0.4
+  - lucide-react@1.97.0
+  - motion@15.0.4
+  - motion-dom@15.0.4
+  - motion-utils@15.0.4

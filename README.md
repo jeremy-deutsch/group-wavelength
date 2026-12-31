@@ -4,11 +4,11 @@ A browser party game for one shared display and 3–12 players. Everyone writes 
 
 ## Run locally
 
-Use Node.js 22.12+ or a newer supported release and npm.
+Use Node.js 22.13+ or a newer supported release and pnpm 11.25.0.
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Open the printed URL, normally http://127.0.0.1:5173, and choose **Host a game**. Click **Open player tab** three times and enter a different name in each tab. The host controls the lobby and does not take a player slot. A player can reload in the same tab. Do not duplicate an existing player tab, since browsers may copy its session.
@@ -20,8 +20,8 @@ The development server listens on this computer only. An invite containing 127.0
 For a hosted game, use a Cloudflare account that supports SQLite-backed Durable Objects. Check the Worker name in `wrangler.jsonc` before publishing. The deployment command creates or updates that Worker and its room binding.
 
 ```sh
-npx wrangler login
-npm run deploy
+pnpm exec wrangler login
+pnpm run deploy
 ```
 
 Open the resulting HTTPS URL on the shared display. Each phone can scan the lobby QR code, open a copied invite, or visit the same site and choose **Join a game**. People can join and leave in the lobby. If a player disconnects before submitting a clue, the host can remove them. Dropping below three players during writing returns everyone to the lobby.
@@ -38,10 +38,10 @@ Open the resulting HTTPS URL on the shared display. Each phone can scan the lobb
 ## Development
 
 ```sh
-npm test
-npx playwright install chromium
-npm run test:e2e
-npm run build
+pnpm test
+pnpm exec playwright install chromium
+pnpm run test:e2e
+pnpm run build
 ```
 
 Set `CHROME_PATH` to use an existing Chromium executable. The browser tests run a full game with three isolated phone contexts and exercise a real timeout with twelve players.

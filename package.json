@@ -2,6 +2,7 @@
   "name": "dial-pals",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@11.25.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -9,7 +10,7 @@
     "test": "vitest run tests/engine.test.ts",
     "test:e2e": "playwright test",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^6.0.2",
