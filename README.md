@@ -4,7 +4,7 @@ A browser party game for one shared display and 3–12 players. Everyone writes 
 
 ## Run locally
 
-Use Node.js 22.13+ or a newer supported release and pnpm 11.25.0.
+Use Node.js 22.19+ or a newer supported release and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -17,12 +17,14 @@ The development server listens on this computer only. An invite containing 127.0
 
 ## Play on phones
 
-For a hosted game, use a Cloudflare account that supports SQLite-backed Durable Objects. Check the Worker name in `wrangler.jsonc` before publishing. The deployment command creates or updates that Worker and its room binding.
+The project includes the Cloudflare CLI (`cf`). Sign in once with your Cloudflare account, even if you previously signed in with Wrangler. Check the Worker name (`dial-pals`) in [cloudflare.config.ts](cloudflare.config.ts) before publishing.
 
 ```sh
-pnpm exec wrangler login
+pnpm exec cf auth login
 pnpm run deploy
 ```
+
+The deploy script type-checks the project, builds it with Vite and publishes the result using `cf deploy --prebuilt`. Cloudflare sets up SQLite storage for the `GameRoom` Durable Object on the first deploy. Run `pnpm run deploy` again to publish updates. To check the build without publishing, run `pnpm run deploy --dry-run`.
 
 Open the resulting HTTPS URL on the shared display. Each phone can scan the lobby QR code, open a copied invite, or visit the same site and choose **Join a game**. People can join and leave in the lobby. If a player disconnects before submitting a clue, the host can remove them. Dropping below three players during writing returns everyone to the lobby.
 

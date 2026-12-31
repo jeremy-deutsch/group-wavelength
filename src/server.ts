@@ -1,4 +1,4 @@
-﻿import { DurableObject } from 'cloudflare:workers'
+﻿import { DurableObject, exports } from 'cloudflare:workers'
 import { z } from 'zod'
 import {
   act,
@@ -16,12 +16,11 @@ import {
   type ResponseMessage,
 } from './protocol'
 
-type Env = { ROOMS: DurableObjectNamespace<GameRoom> }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 const idleLimit = 6 * 60 * 60 * 1000
 
 export default {
-  async fetch(req: Request, env: Env) {
+  async fetch(req: Request) {
     const url = new URL(req.url)
     const origin = req.headers.get('Origin')
     if (origin && origin !== url.origin)
@@ -34,7 +33,7 @@ export default {
           crypto.getRandomValues(new Uint8Array(4)),
           (b) => alphabet[b % alphabet.length],
         ).join('')
-        const room = env.ROOMS.getByName(code)
+        const room = exports.GameRoom.getByName(code)
         const token = await room.create()
         if (token)
           return Response.json(
@@ -51,11 +50,11 @@ export default {
       parsed.success &&
       req.headers.get('Upgrade')?.toLowerCase() === 'websocket'
     ) {
-      return env.ROOMS.getByName(parsed.data).fetch(req)
+      return exports.GameRoom.getByName(parsed.data).fetch(req)
     }
     return new Response('Not found', { status: 404 })
   },
-} satisfies ExportedHandler<Env>
+} satisfies ExportedHandler
 
 function send(ws: WebSocket, data: ResponseMessage) {
   if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data))
@@ -69,7 +68,7 @@ function close(ws: WebSocket, message: string) {
 function identity(ws: WebSocket) {
   return z.string().nullable().parse(ws.deserializeAttachment())
 }
-export class GameRoom extends DurableObject<Env> {
+export class GameRoom extends DurableObject {
   private read() {
     const stored = this.ctx.storage.kv.get('game')
     return stored ? gameSchema.parse(stored) : null
