@@ -1,0 +1,41 @@
+{
+  "name": "dial-pals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run tests/engine.test.ts",
+    "test:e2e": "playwright test",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.2",
+    "@fontsource/lilita-one": "^6.0.0",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@playwright/test": "^1.66.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

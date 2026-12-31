@@ -1,0 +1,182 @@
+﻿.sky,
+.quiet {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#65bcfc, #8bd8ff 80%);
+  pointer-events: none;
+}
+.rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from -6deg at 50% 49%,
+    #fff1 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  mask-image: radial-gradient(ellipse, #000, #0007 70%, transparent);
+}
+.sky:after,
+.quiet:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.5' d='M0 0h160v160H0z'/%3E%3C/svg%3E")
+    repeat;
+  background-size: 144px;
+  mix-blend-mode: soft-light;
+  opacity: 0.63;
+}
+.clouds {
+  position: absolute;
+  bottom: -2px;
+  width: 100%;
+  height: min(31vh, 24vw);
+  left: 0;
+}
+.spark {
+  position: absolute;
+  animation: twinkle 4s ease-in-out infinite;
+}
+.quiet .spark {
+  opacity: 0.42;
+}
+.quiet .clouds {
+  height: min(24vh, 16vw);
+}
+.logo {
+  margin: 0;
+  line-height: 0;
+  width: min(62vw, 83svh, 800px);
+  position: relative;
+}
+.logo svg {
+  width: 100%;
+  overflow: visible;
+}
+.pointer {
+  transform-origin: 380px 188px;
+  transform: rotate(25deg);
+  animation: swing 4.4s ease-in-out infinite;
+}
+.pals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star,
+.heart {
+  position: absolute;
+  top: 45%;
+  width: min(26vw, 43svh, 420px);
+  animation: bob 4s ease-in-out infinite;
+}
+.star {
+  left: 5%;
+  rotate: -10deg;
+}
+.heart {
+  right: 5%;
+  rotate: 12deg;
+  animation-delay: -2s;
+}
+@keyframes swing {
+  0%,
+  33%,
+  100% {
+    transform: rotate(27deg);
+  }
+  42% {
+    transform: rotate(-25deg);
+  }
+  48%,
+  69% {
+    transform: rotate(-20deg);
+  }
+  80% {
+    transform: rotate(31deg);
+  }
+  86% {
+    transform: rotate(24deg);
+  }
+}
+@keyframes twinkle {
+  50% {
+    transform: rotate(14deg) scale(0.78);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5%) rotate(5deg);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .logo {
+    width: min(88vw, 75svh);
+  }
+  .star,
+  .heart {
+    width: 26vw;
+    top: 46%;
+  }
+  .star {
+    left: 0;
+  }
+  .heart {
+    right: 0;
+  }
+  .clouds {
+    height: 22vh;
+    width: 132%;
+    left: -16%;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .logo {
+    width: 94vw;
+  }
+  .pals {
+    height: 26vw;
+    position: relative;
+    width: 100%;
+    order: 6;
+    margin-top: 3vh;
+  }
+  .star,
+  .heart {
+    width: 32vw;
+    top: -7%;
+  }
+  .star {
+    left: 13%;
+  }
+  .heart {
+    right: 13%;
+  }
+  .clouds {
+    width: 150%;
+    left: -25%;
+    height: 18vh;
+  }
+  .spark:nth-child(3n) {
+    display: none;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .logo {
+    width: min(54vw, 82svh);
+  }
+}
+@media (min-width: 681px) and (max-width: 980px) and (orientation: landscape) {
+  .star,
+  .heart {
+    width: 25vw;
+  }
+  .star {
+    left: 1%;
+  }
+  .heart {
+    right: 1%;
+  }
+}

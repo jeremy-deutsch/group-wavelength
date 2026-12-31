@@ -1,0 +1,10 @@
+node_modules
+.wrangler
+dist
+.dev.vars
+.env*
+.taste-skill
+playwright-report
+test-results
+*.log
+.checks
